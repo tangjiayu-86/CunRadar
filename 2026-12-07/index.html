@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CunRadar Daily - 你的个人互联网信息雷达，AI 自动追踪 YouTube、B站、博客和 GitHub 更新。">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<title>CunRadar Daily - 2026-12-07</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --fg: #e2e8f0;
+    --fg-dim: #94a3b8;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.15);
+    --green: #4ade80;
+    --yellow: #fbbf24;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
+  .header {
+    text-align: center;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .header .logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .date {
+    color: var(--fg-dim);
+    font-size: 1.1rem;
+    margin-top: 8px;
+  }
+  .header .summary {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--fg-dim);
+  }
+  .header .summary span { color: var(--accent); font-weight: 600; }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .section h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section h2 .count {
+    display: inline-block;
+    background: var(--accent-glow);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 1px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .empty-state {
+    text-align: center;
+    color: var(--fg-dim);
+    font-size: 0.9rem;
+    padding: 24px 0;
+  }
+  .item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+  }
+  .item:last-child { border-bottom: none; }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .item-title {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .item-title:hover { text-decoration: underline; }
+  .time {
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .meta {
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  .desc {
+    color: var(--fg-dim);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .digest {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+  .digest h2, .digest h3 {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    color: var(--yellow);
+  }
+  .digest h2:first-child, .digest h3:first-child { margin-top: 0; }
+  .digest p { margin-bottom: 8px; color: var(--fg); }
+  .digest li {
+    margin-left: 20px;
+    margin-bottom: 4px;
+    color: var(--fg);
+  }
+  .footer {
+    text-align: center;
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 16px 12px; }
+    .header { padding: 32px 0 24px; }
+    .header h1 { font-size: 1.5rem; }
+    .section { padding: 16px; }
+    .item-header { flex-direction: column; gap: 4px; }
+    .time { white-space: normal; }
+    .header .summary { flex-wrap: wrap; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📡 CunRadar Daily</h1>
+    <div class="date">2026-12-07  13:15</div>
+    <div class="summary">
+      <span>20</span> 条更新 · <span>4</span> 个来源
+    </div>
+  </div>
+
+  
+
+  <div class="section">
+    <h2>🎬 YouTube <span class="count">1</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.youtube.com/watch?v=rQktQuQajV0" target="_blank" rel="noopener">Claude’s New Discovery Is Not What You Think</a>
+        <span class="time">2026-12-03 09:52</span>
+    </div>
+    <div class="meta">Two Minute Papers</div>
+    <p class="desc">❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers
+
+📝 The paper is available here:
+https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf
+https://github.com/anthropics/formal-math/tree/main/lattices
+
+🙏 We would </p>
+</div></div>
+</div><div class="section">
+    <h2>📺 B站</h2>
+    <div class="empty-state">无新内容</div>
+</div><div class="section">
+    <h2>📝 博客 & RSS <span class="count">4</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/515669.html" target="_blank" rel="noopener">百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利</a>
+        <span class="time">2026-12-07 04:55</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">模型、数据、训练框架都开源了</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/515661.html" target="_blank" rel="noopener">从looped到回环：脸谱心智发布回环模型基准LoopBench</a>
+        <span class="time">2026-12-07 03:48</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">大规模回环DiT视频生成模型即将发布</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/515631.html" target="_blank" rel="noopener">用不完的Token别浪费！现在可以拿去攻克世纪数学难题了</a>
+        <span class="time">2026-12-07 03:47</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">千禧年七大难题在ShoaI开启全网直播</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/515608.html" target="_blank" rel="noopener">从 1.8 亿台设备验证的开源底座，看新一代 AI 硬件创意如何落地</a>
+        <span class="time">2026-12-07 03:25</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">12 月 3 日，2026 通明湖论坛在北京经济技术开发区正式启幕</p>
+</div></div>
+</div><div class="section">
+    <h2>💻 GitHub 项目 <span class="count">5</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/e33e22f" target="_blank" rel="noopener">[langchain-ai/langchain] feat(core): accept a single message as model input (#42301)</a>
+        <span class="time">2026-12-07 04:54</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/e11ad78" target="_blank" rel="noopener">[langchain-ai/langchain] release(core): 1.9.2 (#42297)</a>
+        <span class="time">2026-12-07 01:55</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/117b7b0" target="_blank" rel="noopener">[langchain-ai/langchain] test(core): wait for every batch run to end in the abatch cancellation test (#42298)</a>
+        <span class="time">2026-12-07 01:50</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/777d468" target="_blank" rel="noopener">[langchain-ai/langchain] fix(core): end chat model runs when `ainvoke` is cancelled (#42294)</a>
+        <span class="time">2026-12-07 00:22</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/62e8cc8" target="_blank" rel="noopener">[langchain-ai/langchain] chore(model-profiles): refresh model profile data (#42282)</a>
+        <span class="time">2026-12-06 20:54</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div></div>
+</div><div class="section">
+    <h2>🔥 GitHub Trending <span class="count">10</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata (C++)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">Niko1221/Strata</div>
+    <p class="desc">Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener">bitcoin/bitcoin (C++)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">bitcoin/bitcoin</div>
+    <p class="desc">Bitcoin Core integration/staging tree</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">andrewyng/openworker (Python)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">andrewyng/openworker</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/jundot/omlx" target="_blank" rel="noopener">jundot/omlx (Python)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">jundot/omlx</div>
+    <p class="desc">LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt (C++)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">jesdga95/basalt</div>
+    <p class="desc">Local inference engine optimized for NVIDIA Blackwell</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical (TypeScript)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">Infisical/infisical</div>
+    <p class="desc">Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp (TypeScript)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">ChromeDevTools/chrome-devtools-mcp</div>
+    <p class="desc">Chrome DevTools for coding agents</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect (Python)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">RinDig/icm-architect</div>
+    <p class="desc">Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth (Python)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">unslothai/unsloth</div>
+    <p class="desc">Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui (TypeScript)</a>
+        <span class="time">2026-12-07 05:15</span>
+    </div>
+    <div class="meta">thesysdev/openui</div>
+    <p class="desc">The Open Standard for Generative UI</p>
+</div></div>
+</div>
+
+  <div class="footer">
+    <a href="https://czlab.com" target="_blank">村长实验室 czlab.com</a>
+    · <a href="https://cunzhangblog.com" target="_blank">村长博客 cunzhangblog.com</a>
+    <br>
+    Generated by <a href="https://github.com/cunzhang/CunRadar" target="_blank">CunRadar</a>
+    · 2026-12-07 13:15:35
+  </div>
+</div>
+</body>
+</html>
