@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CunRadar Daily - 你的个人互联网信息雷达，AI 自动追踪 YouTube、B站、博客和 GitHub 更新。">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<title>CunRadar Daily - 2026-12-19</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --fg: #e2e8f0;
+    --fg-dim: #94a3b8;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.15);
+    --green: #4ade80;
+    --yellow: #fbbf24;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
+  .header {
+    text-align: center;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .header .logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .date {
+    color: var(--fg-dim);
+    font-size: 1.1rem;
+    margin-top: 8px;
+  }
+  .header .summary {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--fg-dim);
+  }
+  .header .summary span { color: var(--accent); font-weight: 600; }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .section h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section h2 .count {
+    display: inline-block;
+    background: var(--accent-glow);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 1px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .empty-state {
+    text-align: center;
+    color: var(--fg-dim);
+    font-size: 0.9rem;
+    padding: 24px 0;
+  }
+  .item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+  }
+  .item:last-child { border-bottom: none; }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .item-title {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .item-title:hover { text-decoration: underline; }
+  .time {
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .meta {
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  .desc {
+    color: var(--fg-dim);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .digest {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+  .digest h2, .digest h3 {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    color: var(--yellow);
+  }
+  .digest h2:first-child, .digest h3:first-child { margin-top: 0; }
+  .digest p { margin-bottom: 8px; color: var(--fg); }
+  .digest li {
+    margin-left: 20px;
+    margin-bottom: 4px;
+    color: var(--fg);
+  }
+  .footer {
+    text-align: center;
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 16px 12px; }
+    .header { padding: 32px 0 24px; }
+    .header h1 { font-size: 1.5rem; }
+    .section { padding: 16px; }
+    .item-header { flex-direction: column; gap: 4px; }
+    .time { white-space: normal; }
+    .header .summary { flex-wrap: wrap; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📡 CunRadar Daily</h1>
+    <div class="date">2026-12-19  11:08</div>
+    <div class="summary">
+      <span>26</span> 条更新 · <span>4</span> 个来源
+    </div>
+  </div>
+
+  
+
+  <div class="section">
+    <h2>🎬 YouTube <span class="count">1</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.youtube.com/watch?v=7GZkLqD6qJg" target="_blank" rel="noopener">Astra-6.3, Model 7, and Hyper-Acceleration</a>
+        <span class="time">2026-12-17 18:39</span>
+    </div>
+    <div class="meta">AI Explained</div>
+    <p class="desc">Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 is set to be … discom</p>
+</div></div>
+</div><div class="section">
+    <h2>📺 B站</h2>
+    <div class="empty-state">无新内容</div>
+</div><div class="section">
+    <h2>📝 博客 & RSS <span class="count">5</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/517984.html" target="_blank" rel="noopener">创造奇迹！腾势Z量产电车纽北圈速第一</a>
+        <span class="time">2026-12-18 14:40</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">腾势Z Racing赛道版在纽北赛道以量产交付规格完成完整圈速挑战，夺得量产电车纽北圈速第一</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/517972.html" target="_blank" rel="noopener">刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创</a>
+        <span class="time">2026-12-18 13:33</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">大Bench理论是对的</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/517873.html" target="_blank" rel="noopener">两个Meta华人大牛仿真RSI创业，一手机器人《献给爱丽丝》上万点赞</a>
+        <span class="time">2026-12-18 09:38</span>
+    </div>
+    <div class="meta">量子位</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/517876.html" target="_blank" rel="noopener">对话陈安妮：搞破产了都要做仿生Agent</a>
+        <span class="time">2026-12-18 09:38</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">Livo要做仿生大脑。</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/517864.html" target="_blank" rel="noopener">谷歌Jeff Dean离职内幕曝光，谢尔盖·布林重新掌权</a>
+        <span class="time">2026-12-18 09:32</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">还是算力的问题</p>
+</div></div>
+</div><div class="section">
+    <h2>💻 GitHub 项目 <span class="count">10</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/849d718" target="_blank" rel="noopener">[langchain-ai/langchain] release(fireworks): 1.8.2 (#42533)</a>
+        <span class="time">2026-12-18 14:43</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/b2b14f5" target="_blank" rel="noopener">[langchain-ai/langchain] feat(langchain-classic): support Python 3.15 (#42518)</a>
+        <span class="time">2026-12-18 05:17</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/92abb77" target="_blank" rel="noopener">[langchain-ai/langchain] chore(ollama): remove the `ty` upper bound (#42515)</a>
+        <span class="time">2026-12-18 05:15</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/4fe1e32" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(platform): record each user's Cookiebot marketing consent on their PostHog person (#18334)</a>
+        <span class="time">2026-12-18 23:12</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/a7ee8a6" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] ci(repo): move PRs opened against master to dev on a timer (#18326)</a>
+        <span class="time">2026-12-18 18:02</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/ddb62b2" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] fix(backend/copilot,frontend): meter per-expert chat spend and show it without a budget (#18297)</a>
+        <span class="time">2026-12-18 04:19</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/75f0690" target="_blank" rel="noopener">[ollama/ollama] mlxrunner, llm: tokenize message text that spells a control token as text (#20661)</a>
+        <span class="time">2026-12-19 02:33</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/8fa7b2d" target="_blank" rel="noopener">[ollama/ollama] cmd: skip opening a browser for signin on headless Linux (#20662)</a>
+        <span class="time">2026-12-18 21:27</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/3ff4977" target="_blank" rel="noopener">[ollama/ollama] mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import (#20649)</a>
+        <span class="time">2026-12-18 18:29</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/4b6082e" target="_blank" rel="noopener">[ollama/ollama] mlxrunner: draft the next block behind a lone verification (#20590)</a>
+        <span class="time">2026-12-18 17:46</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div></div>
+</div><div class="section">
+    <h2>🔥 GitHub Trending <span class="count">10</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills (Shell)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">mattpocock/skills</div>
+    <p class="desc">Skills for Real Engineers. Straight from my .agents directory.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic (TypeScript)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">Leonxlnx/cinetic</div>
+    <p class="desc">Cinematic launch films and motion design from code, directed by your coding agent.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/openai/plugins" target="_blank" rel="noopener">openai/plugins (JavaScript)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">openai/plugins</div>
+    <p class="desc">OpenAI Plugins</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/php/php-src" target="_blank" rel="noopener">php/php-src (C)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">php/php-src</div>
+    <p class="desc">The PHP Interpreter</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">google-gemini/gemini-skills (Python)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">google-gemini/gemini-skills</div>
+    <p class="desc">Skills for the Gemini API, SDK and model/agent interactions</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/commaai/openpilot" target="_blank" rel="noopener">commaai/openpilot (Python)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">commaai/openpilot</div>
+    <p class="desc">openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener">shanraisshan/claude-code-best-practice (HTML)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">shanraisshan/claude-code-best-practice</div>
+    <p class="desc">from vibe coding to agentic engineering - practice makes claude perfect</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers (Shell)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">obra/superpowers</div>
+    <p class="desc">An agentic skills framework & software development methodology that works.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/unitycatalog/unitycatalog" target="_blank" rel="noopener">unitycatalog/unitycatalog (Java)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">unitycatalog/unitycatalog</div>
+    <p class="desc">Open, Multi-modal Catalog for Data & AI</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">fastrepl/anarlog (Rust)</a>
+        <span class="time">2026-12-19 03:09</span>
+    </div>
+    <div class="meta">fastrepl/anarlog</div>
+    <p class="desc">Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.</p>
+</div></div>
+</div>
+
+  <div class="footer">
+    <a href="https://czlab.com" target="_blank">村长实验室 czlab.com</a>
+    · <a href="https://cunzhangblog.com" target="_blank">村长博客 cunzhangblog.com</a>
+    <br>
+    Generated by <a href="https://github.com/cunzhang/CunRadar" target="_blank">CunRadar</a>
+    · 2026-12-19 11:08:54
+  </div>
+</div>
+</body>
+</html>
