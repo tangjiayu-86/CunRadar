@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CunRadar Daily - 你的个人互联网信息雷达，AI 自动追踪 YouTube、B站、博客和 GitHub 更新。">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<title>CunRadar Daily - 2027-01-01</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --fg: #e2e8f0;
+    --fg-dim: #94a3b8;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.15);
+    --green: #4ade80;
+    --yellow: #fbbf24;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
+  .header {
+    text-align: center;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .header .logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .date {
+    color: var(--fg-dim);
+    font-size: 1.1rem;
+    margin-top: 8px;
+  }
+  .header .summary {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--fg-dim);
+  }
+  .header .summary span { color: var(--accent); font-weight: 600; }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .section h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section h2 .count {
+    display: inline-block;
+    background: var(--accent-glow);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 1px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .empty-state {
+    text-align: center;
+    color: var(--fg-dim);
+    font-size: 0.9rem;
+    padding: 24px 0;
+  }
+  .item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+  }
+  .item:last-child { border-bottom: none; }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .item-title {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .item-title:hover { text-decoration: underline; }
+  .time {
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .meta {
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  .desc {
+    color: var(--fg-dim);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .digest {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+  .digest h2, .digest h3 {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    color: var(--yellow);
+  }
+  .digest h2:first-child, .digest h3:first-child { margin-top: 0; }
+  .digest p { margin-bottom: 8px; color: var(--fg); }
+  .digest li {
+    margin-left: 20px;
+    margin-bottom: 4px;
+    color: var(--fg);
+  }
+  .footer {
+    text-align: center;
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 16px 12px; }
+    .header { padding: 32px 0 24px; }
+    .header h1 { font-size: 1.5rem; }
+    .section { padding: 16px; }
+    .item-header { flex-direction: column; gap: 4px; }
+    .time { white-space: normal; }
+    .header .summary { flex-wrap: wrap; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📡 CunRadar Daily</h1>
+    <div class="date">2027-01-01  12:41</div>
+    <div class="summary">
+      <span>39</span> 条更新 · <span>4</span> 个来源
+    </div>
+  </div>
+
+  
+
+  <div class="section">
+    <h2>🎬 YouTube</h2>
+    <div class="empty-state">无新内容</div>
+</div><div class="section">
+    <h2>📺 B站 <span class="count">1</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.bilibili.com/video/av117565602928482" target="_blank" rel="noopener">AI助手还在一问一答？做了一个边听边说、边干活的全双工模型，讲一讲背后的技术</a>
+        <span class="time">2026-11-05 23:30</span>
+    </div>
+    <div class="meta">跟李沐学AI</div>
+    <p class="desc">今天的大部分语音助手还是&quot;你说一句、它答一句&quot;。Higgs Realtime Duplex 是我们做的全双工多模态模型：像真人一样边听边说、边看边想，还能一边聊天一边在后台调用工具，并且有一张脸。这个视频用 44 分钟讲清楚它为什么要这样设计、怎么训练、效果如何。
+
+技术 blog 原文: https://www.boson.ai/blog/higgs-realtime-duplex</p>
+</div></div>
+</div><div class="section">
+    <h2>📝 博客 & RSS <span class="count">7</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noopener">这年头具身大模型的就业面，属实有点广了啊…</a>
+        <span class="time">2026-12-31 08:16</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">模型能力用于新的行业作业任务</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/520409.html" target="_blank" rel="noopener">亚历山大王因“反人类”热搜了：痛批人类太弱智，AI创业都会被巨头创飞</a>
+        <span class="time">2026-12-31 08:08</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">「我们真是一群弱智。」</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/520392.html" target="_blank" rel="noopener">马未都谈AI短剧：中国人的审美，三千年来一直在由雅到俗</a>
+        <span class="time">2026-12-31 07:51</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">唐诗、宋词、元曲、明清小说、AI短剧。</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/520348.html" target="_blank" rel="noopener">清华三兄弟：Skydive还需要更本质的创新</a>
+        <span class="time">2026-12-31 07:40</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">时空稀疏视觉大模型XeeAGI，面世了</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/520322.html" target="_blank" rel="noopener">全球AI最野考场竟藏在B站，还炸出了顶尖模型厂商？！</a>
+        <span class="time">2026-12-31 06:30</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">连10后都进命题组了</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener">Manifold AI流形空间获超 3 亿元A1轮融资，构建国产「具身 Astra」</a>
+        <span class="time">2026-12-31 05:28</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">Manifold AI流形空间宣布完成超 3 亿元 A1轮融资</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://www.qbitai.com/2026/12/520306.html" target="_blank" rel="noopener">国际双榜 SOTA！百曜科技发布 RSI 生命科学研发智能体 Halo</a>
+        <span class="time">2026-12-31 05:21</span>
+    </div>
+    <div class="meta">量子位</div>
+    <p class="desc">Halo 的内测特别版 CellAura，面向生命科学研究者、科研机构及生物医药研发团队开放邀请制内测</p>
+</div></div>
+</div><div class="section">
+    <h2>💻 GitHub 项目 <span class="count">21</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/langchain-ai/langchain/commit/0810131" target="_blank" rel="noopener">[langchain-ai/langchain] chore(model-profiles): refresh model profile data (#42725)</a>
+        <span class="time">2026-12-31 06:23</span>
+    </div>
+    <div class="meta">LangChain</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/edff263" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(platform): run Grok directly on the user's own xAI API key (#18974)</a>
+        <span class="time">2026-12-31 12:13</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/51372ad" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(frontend): say in every form's button where the work goes (#18992)</a>
+        <span class="time">2026-12-31 12:12</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/ec6c141" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(platform): take over a one-time routine with a new time (#18967)</a>
+        <span class="time">2026-12-31 11:17</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/b90cebe" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(frontend/orgs): ask for a team plan from the account menu (#18993)</a>
+        <span class="time">2026-12-31 11:17</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/794262c" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(frontend/settings): give members and team admins their own Billing page (#18995)</a>
+        <span class="time">2026-12-31 11:12</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/83dc324" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(backend): a refused customer setup says why by a fixed code (#18994)</a>
+        <span class="time">2026-12-31 11:02</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/851dd56" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(frontend/settings): hand an organization over, and see how leaving works, from a person's row (#18891)</a>
+        <span class="time">2026-12-31 10:58</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/88c73d9" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] fix(frontend/orgs): close the dialog once the organization is created (#19000)</a>
+        <span class="time">2026-12-31 10:43</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/84a5514" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(frontend/admin): list every company with a team plan, and find and renew them there (#18989)</a>
+        <span class="time">2026-12-31 10:37</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/Significant-Gravitas/AutoGPT/commit/b47f2d7" target="_blank" rel="noopener">[Significant-Gravitas/AutoGPT] feat(frontend/marketplace): tie up the loose ends of hiring for teams (#18999)</a>
+        <span class="time">2026-12-31 10:31</span>
+    </div>
+    <div class="meta">AutoGPT</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/f612236" target="_blank" rel="noopener">[ollama/ollama] agent: keep finished tool results when a run stops early (#21166)</a>
+        <span class="time">2027-01-01 02:46</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/52cab98" target="_blank" rel="noopener">[ollama/ollama] llm: share the code that streams llama-server replies (#21179)</a>
+        <span class="time">2027-01-01 01:41</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/8e05546" target="_blank" rel="noopener">[ollama/ollama] app/ui: center the update icon in the sidebar (#21181)</a>
+        <span class="time">2027-01-01 01:28</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/5e433ac" target="_blank" rel="noopener">[ollama/ollama] app/ui: keep unsaved edits when follow-up messages arrive (#21177)</a>
+        <span class="time">2026-12-31 23:24</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/df90054" target="_blank" rel="noopener">[ollama/ollama] cmd/tui: delete whole characters from the selector filter (#21162)</a>
+        <span class="time">2026-12-31 23:15</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/854633e" target="_blank" rel="noopener">[ollama/ollama] api: preserve JSON number precision in tool calls and schemas (#21174)</a>
+        <span class="time">2026-12-31 23:06</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/f7ee177" target="_blank" rel="noopener">[ollama/ollama] app/ui: keep C#, .NET and names next to punctuation in chat titles (#21176)</a>
+        <span class="time">2026-12-31 22:40</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/968b8f9" target="_blank" rel="noopener">[ollama/ollama] app/ui: find phrases across inline Markdown formatting (#21170)</a>
+        <span class="time">2026-12-31 22:20</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/a899009" target="_blank" rel="noopener">[ollama/ollama] app/ui: show diffs for approved edits outside the chat folder (#21175)</a>
+        <span class="time">2026-12-31 21:35</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/ollama/ollama/commit/100b8d5" target="_blank" rel="noopener">[ollama/ollama] agent: honor approvals for relative paths and clarify file errors (#21141)</a>
+        <span class="time">2026-12-31 20:55</span>
+    </div>
+    <div class="meta">Ollama</div>
+    
+</div></div>
+</div><div class="section">
+    <h2>🔥 GitHub Trending <span class="count">10</span></h2>
+    <div class="items"><div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge (Python)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">0x0funky/agent-sprite-forge</div>
+    <p class="desc">Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills (Shell)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">mattpocock/skills</div>
+    <p class="desc">Skills for Real Engineers. Straight from my .agents directory.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon (TypeScript)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">KeygraphHQ/shannon</div>
+    <p class="desc">Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener">opendatalab/MinerU (Python)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">opendatalab/MinerU</div>
+    <p class="desc">Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/soxoj/maigret" target="_blank" rel="noopener">soxoj/maigret (Python)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">soxoj/maigret</div>
+    <p class="desc">🕵️‍♂️ Collect a dossier on a person by username from 30K websites</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl (TypeScript)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">firecrawl/firecrawl</div>
+    <p class="desc">Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">shinyobjectz/raea (TypeScript)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">shinyobjectz/raea</div>
+    <p class="desc">Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/hatchet-dev/hatchet" target="_blank" rel="noopener">hatchet-dev/hatchet (Go)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">hatchet-dev/hatchet</div>
+    <p class="desc">🪓 An orchestration engine for background tasks, AI agents, and durable workflows</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener">bytedance/deer-flow (Python)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">bytedance/deer-flow</div>
+    <p class="desc">An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.</p>
+</div>
+<div class="item">
+    <div class="item-header">
+        <a class="item-title" href="https://github.com/physicsdolphin/nv-uefi-unlocker" target="_blank" rel="noopener">physicsdolphin/nv-uefi-unlocker (Rust)</a>
+        <span class="time">2027-01-01 04:41</span>
+    </div>
+    <div class="meta">physicsdolphin/nv-uefi-unlocker</div>
+    <p class="desc">UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.</p>
+</div></div>
+</div>
+
+  <div class="footer">
+    <a href="https://czlab.com" target="_blank">村长实验室 czlab.com</a>
+    · <a href="https://cunzhangblog.com" target="_blank">村长博客 cunzhangblog.com</a>
+    <br>
+    Generated by <a href="https://github.com/cunzhang/CunRadar" target="_blank">CunRadar</a>
+    · 2027-01-01 12:41:07
+  </div>
+</div>
+</body>
+</html>
